@@ -42,14 +42,13 @@ export function CorrectionResultView({ copyId }: CorrectionResultViewProps) {
     startCorrection(payload);
   }, [copyId, startCorrection]);
 
-  if (status === "connecting" || (status === "processing" && !validation)) {
+    if (status === "connecting" || (status === "processing" && !validation)) {
     return (
       <Card className="flex flex-col items-center py-16">
         <Spinner size="lg" label="Analyse en cours..." />
         <p className="mt-4 max-w-md text-center text-sm text-slate-600">
-          Le pipeline de correction exécute l&apos;OCR, la détection de format,
-          l&apos;extraction structurelle et la notation sur 7 phases. Cela peut
-          prendre 10 à 20 secondes.
+          Le pipeline de correction exécute l&apos;OCR, la détection de format
+          et la notation automatique. Cela peut prendre quelques secondes.
         </p>
       </Card>
     );
@@ -94,9 +93,20 @@ export function CorrectionResultView({ copyId }: CorrectionResultViewProps) {
         )}
 
         <Card padding="lg" className="text-center">
-          <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
-            Note proposée
-          </p>
+          <div className="flex items-center justify-center gap-3">
+            <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
+              Note proposée
+            </p>
+            {validation.detected_format && (
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                {validation.detected_format === "c2pct"
+                  ? "Format : Méthodologie C2PCT"
+                  : validation.detected_format === "exercice_classique"
+                  ? "Format : Exercice classique"
+                  : `Format : ${validation.detected_format}`}
+              </span>
+            )}
+          </div>
           <p className="mt-2 text-5xl font-bold text-indigo-700">
             {validation.final_grade.toFixed(2)}
             <span className="text-2xl font-normal text-slate-400"> / 20</span>

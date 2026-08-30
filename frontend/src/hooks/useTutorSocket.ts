@@ -21,11 +21,13 @@ import type {
 function createMessage(
   role: ChatMessage["role"],
   content: string,
+  suggestedResources?: Record<string, { title: string; type: string; excerpt?: string }[]>,
 ): ChatMessage {
   return {
     id: crypto.randomUUID(),
     role,
     content,
+    suggestedResources,
     timestamp: new Date(),
   };
 }
@@ -51,7 +53,11 @@ function handleInterrupt(
   if (interrupt.type === "student_reply") {
     setMessages((prev) => [
       ...prev,
-      createMessage("assistant", interrupt.tutor_message),
+      createMessage(
+        "assistant",
+        interrupt.tutor_message,
+        (interrupt as any).suggested_resources ?? undefined,
+      ),
     ]);
     setStatus("chatting");
   }

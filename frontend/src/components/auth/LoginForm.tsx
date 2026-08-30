@@ -14,29 +14,43 @@ export function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [emailError, setEmailError] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
+    setEmailError(null);
+    setPasswordError(null);
     setIsLoading(true);
 
     try {
       await login({ email, password });
     } catch (err) {
-      setError(
-        err instanceof ApiError
-          ? err.message
-          : "Impossible de se connecter.",
-      );
+      const msg = err instanceof ApiError ? err.message : "Impossible de se connecter.";
+      // Map common backend messages to field-specific errors when possible
+      if (/email/i.test(msg) || /utilis/i.test(msg)) {
+        setEmailError(msg);
+      } else if (/mot de passe|password|motdepasse/i.test(msg)) {
+        setPasswordError(msg);
+      } else {
+        setError(msg);
+      }
     } finally {
       setIsLoading(false);
     }
   }
 
   return (
-    <Card className="mx-auto max-w-md">
-      <h2 className="mb-6 text-xl font-semibold text-slate-900">Connexion</h2>
+    <Card padding="lg" className="mx-auto w-full max-w-md">
+      <div className="mb-6 text-center">
+        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-700">
+          <span className="text-xl">📘</span>
+        </div>
+        <h2 className="text-2xl font-semibold text-slate-900">Connexion</h2>
+        <p className="mt-1 text-sm text-slate-600">Accédez à la plateforme pédagogique</p>
+      </div>
 
       {error && (
         <div className="mb-4">
@@ -52,6 +66,7 @@ export function LoginForm() {
           onChange={(e) => setEmail(e.target.value)}
           required
           autoComplete="email"
+          error={emailError ?? undefined}
         />
         <Input
           label="Mot de passe"
@@ -60,6 +75,7 @@ export function LoginForm() {
           onChange={(e) => setPassword(e.target.value)}
           required
           autoComplete="current-password"
+          error={passwordError ?? undefined}
         />
         <Button type="submit" className="w-full" isLoading={isLoading}>
           Se connecter
@@ -67,9 +83,9 @@ export function LoginForm() {
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        Pas encore de compte ?{" "}
+        Pas encore de compte ? {" "}
         <Link href="/register" className="font-medium text-indigo-700 hover:underline">
-          S&apos;inscrire
+          S'inscrire
         </Link>
       </p>
     </Card>

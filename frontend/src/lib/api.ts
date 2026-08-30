@@ -1,5 +1,6 @@
 import { API_BASE } from "./constants";
 import { getStoredToken } from "./auth";
+import axios from "axios";
 import type {
   AuthTokenResponse,
   LoginPayload,
@@ -35,6 +36,12 @@ async function parseError(response: Response): Promise<string> {
   }
 }
 
+function appendTokenToPath(path: string, token: string | null): string {
+  if (!token) return path;
+  const separator = path.includes("?") ? "&" : "?";
+  return `${path}${separator}token=${encodeURIComponent(token)}`;
+}
+
 async function apiFetch<T>(
   path: string,
   options: RequestInit = {},
@@ -49,7 +56,11 @@ async function apiFetch<T>(
       `Bearer ${token}`;
   }
 
-  const response = await fetch(`${API_BASE}${path}`, {
+  // Le backend attend le token en paramètre de requête (?token=...) sur
+  // tous les endpoints protégés, pas seulement dans le header Authorization.
+  const pathWithToken = appendTokenToPath(path, token);
+
+  const response = await fetch(`${API_BASE}${pathWithToken}`, {
     ...options,
     headers,
   });
@@ -85,4 +96,69 @@ export async function uploadImage(file: File): Promise<UploadResponse> {
     method: "POST",
     body: formData,
   });
+}
+
+// Resources API (professor)
+export interface ResourceItem {
+  id: string;
+  problem_id: string | null;
+  title: string;
+  resource_type: string;
+  validated: boolean;
+  content_preview?: string;
+}
+
+export function createResource(payload: { problem_id?: string; title: string; content_or_url: string; resource_type: string; }): Promise<{ id: string; title: string; validated: boolean; message: string }> {
+  return apiFetch(`/resources`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
+export function listResources(problem_id?: string): Promise<ResourceItem[]> {
+  const q = problem_id ? `?problem_id=${encodeURIComponent(problem_id)}` : "";
+  return apiFetch<ResourceItem[]>(`/resources${q}`);
+}
+
+export function validateResource(resource_id: string): Promise<{ id: string; validated: boolean; message: string }> {
+  return apiFetch(`/resources/${resource_id}/validate`, { method: "POST" });
+}
+
+export function deleteResource(resource_id: string): Promise<{ message: string }> {
+  return apiFetch(`/resources/${resource_id}`, { method: "DELETE" });
+}
+
+// Analytics
+export function getClassAnalytics(problem_id: string): Promise<any> {
+  return apiFetch(`/analytics/class/${encodeURIComponent(problem_id)}`);
+}
+
+export interface CorrectionSummary {
+  thread_id: string;
+  copy_id: string;
+  detected_format?: string | null;
+  final_grade?: number | null;
+  professor_validated: boolean;
+  needs_human_review: boolean;
+  created_at?: string | null;
+}
+
+export async function getCorrections(problem_id?: string): Promise<CorrectionSummary[]> {
+  const token = getStoredToken();
+  const params: Record<string, string> = {};
+  if (problem_id) params.problem_id = problem_id;
+  if (token) params.token = token;
+
+  const url = `${API_BASE}/corrections`;
+  try {
+    const res = await axios.get(url, { params });
+    return res.data as CorrectionSummary[];
+  } catch (err: any) {
+    if (err.response && err.response.data) {
+      const msg = err.response.data.detail || err.response.data.message || JSON.stringify(err.response.data);
+      throw new ApiError(msg, err.response.status);
+    }
+    throw new ApiError(err.message || "Erreur réseau", 0);
+  }
 }

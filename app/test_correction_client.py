@@ -14,7 +14,7 @@ def login(email: str, password: str) -> str:
 
 async def test_correction_session():
     # 1. Connexion avec le compte professeur
-    token = login("prof@example.com", "motdepasse123")  # ⚠️ remplace par tes vrais identifiants prof
+    token = login("chaabi@gmail.com", "hasnaa123")  
     print(f"Token récupéré : {token[:30]}...")
 
     # 2. Texte de la copie imparfaite (celle qu'on a déjà testée en local)
@@ -59,7 +59,7 @@ Important: frame size must be converted from bytes to bits before applying BER.
 
     # 3. Connexion WebSocket avec le token professeur
     uri = f"ws://localhost:8000/ws/correction/copy-test-1?token={token}"
-    async with websockets.connect(uri) as ws:
+    async with websockets.connect(uri, ping_interval=20, ping_timeout=60) as ws:
         await ws.send(json.dumps({
             "scanned_image_path": "",
             "raw_ocr_text": texte_copie,

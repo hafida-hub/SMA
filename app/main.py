@@ -327,3 +327,40 @@ def get_class_analytics(problem_id: str, token: str = Query(...)):
         raise HTTPException(status_code=403, detail="Accès réservé aux professeurs.")
 
     return agent_conseiller_pedagogique(problem_id)
+
+
+# Liste des corrections pour le professeur connecté
+@app.get("/corrections")
+def list_corrections(token: str = Query(...), problem_id: str | None = Query(None)):
+    user_payload = verify_ws_token(token)
+    if user_payload is None or not require_role(user_payload, "professeur"):
+        raise HTTPException(status_code=403, detail="Accès réservé aux professeurs.")
+
+    db: Session = SessionLocal()
+    try:
+        # Récupère les corrections pour ce professeur
+        q = db.query(CorrectionRecord).filter(CorrectionRecord.professor_id == uuid.UUID(user_payload["sub"]))
+
+        # paramètre optionnel pour filtrer plus tard (non utilisé si non fourni)
+        # la table CorrectionRecord ne contient pas de problem_id directement, on ignore pour l'instant
+        if problem_id:
+            # Implémentation future : filtrer par problem_id si disponible
+            pass
+
+        records = q.order_by(CorrectionRecord.created_at.desc()).all()
+
+        result = []
+        for r in records:
+            result.append({
+                "thread_id": r.thread_id,
+                "copy_id": r.copy_id,
+                "detected_format": r.detected_format,
+                "final_grade": r.final_grade,
+                "professor_validated": bool(r.professor_validated),
+                "needs_human_review": bool(r.needs_human_review),
+                "created_at": r.created_at.isoformat() if r.created_at is not None else None,
+            })
+
+        return result
+    finally:
+        db.close()

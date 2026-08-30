@@ -27,6 +27,15 @@ export function AppShell({ title, subtitle, children }: AppShellProps) {
           </div>
           {user && (
             <div className="flex items-center gap-4">
+              <nav className="hidden sm:flex items-center gap-3">
+                {user.role === "professeur" && (
+                  <>
+                    <Link href="/professor/dashboard" className="text-sm text-slate-600 hover:text-indigo-700">Dashboard</Link>
+                    <Link href="/professor/resources" className="text-sm text-slate-600 hover:text-indigo-700">Ressources</Link>
+                    <Link href="/professor/analytics" className="text-sm text-slate-600 hover:text-indigo-700">Analytics</Link>
+                  </>
+                )}
+              </nav>
               <span className="hidden text-sm text-slate-600 sm:inline">
                 {user.role === "professeur" ? "Professeur" : "Étudiant"}
               </span>

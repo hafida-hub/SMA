@@ -28,7 +28,8 @@ function buildAdjustedScoresFromFeedback(
 ): AdjustedScores {
   const scores: AdjustedScores = {};
   interrupt.feedback.forEach((item) => {
-    scores[item.key] = parseScoreValue(item.score);
+    const key = (item as any).key ?? item.phase;
+    scores[key] = parseScoreValue(item.score);
   });
   return scores;
 }

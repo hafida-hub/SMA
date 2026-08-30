@@ -31,11 +31,11 @@ export function PhaseScoreTable({
   return (
     <div className="space-y-4">
       {feedback.map((item, index) => {
-        const isModified =
-          adjustedScores[item.key] !== originalScores[item.key];
+        const key = (item as any).key ?? item.phase;
+        const isModified = adjustedScores[key] !== originalScores[key];
 
         return (
-          <Card key={item.key} padding="md">
+          <Card key={key} padding="md">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700">
@@ -47,13 +47,13 @@ export function PhaseScoreTable({
                 {isModified && <Badge variant="warning">Modifié</Badge>}
                 {readOnly ? (
                   <span className="text-lg font-semibold text-indigo-700">
-                    {adjustedScores[item.key] ?? 0}/3
+                    {adjustedScores[key] ?? 0}/3
                   </span>
                 ) : (
                   <Select
-                    value={String(adjustedScores[item.key] ?? 0)}
+                    value={String(adjustedScores[key] ?? 0)}
                     onChange={(e) =>
-                      onScoreChange(item.key, parseInt(e.target.value, 10))
+                      onScoreChange(key, parseInt(e.target.value, 10) as any)
                     }
                     options={SCORE_OPTIONS}
                     className="w-44"
