@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { use } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AuthGuard } from "@/components/layout/AuthGuard";
 import { RoleGuard } from "@/components/layout/RoleGuard";
 import { AppShell } from "@/components/layout/AppShell";
@@ -14,11 +15,12 @@ interface PageProps {
 }
 
 function ChatContent({ problemId }: { problemId: string }) {
+  const t = useTranslations("student");
   return (
     <Suspense
       fallback={
         <div className="flex justify-center py-16">
-          <Spinner label="Chargement du chat..." />
+          <Spinner label={t("chat_loading")} />
         </div>
       }
     >
@@ -29,16 +31,17 @@ function ChatContent({ problemId }: { problemId: string }) {
 
 export default function StudentChatPage({ params }: PageProps) {
   const { problemId } = use(params);
+  const t = useTranslations("student");
 
   return (
     <AuthGuard>
       <RoleGuard allowedRole="etudiant">
         <AppShell
-          title="Session tuteur"
+          title={t("chat_title")}
           subtitle={
             <>
               <Link href="/student" className="text-indigo-700 hover:underline">
-                ← Retour aux problèmes
+                {t("chat_back")}
               </Link>
             </>
           }

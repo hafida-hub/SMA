@@ -16,14 +16,16 @@ import {
   validateResource,
   ResourceItem,
 } from "@/lib/api";
+import { useTranslations } from "next-intl";
 
 const RESOURCE_TYPES = [
-  { value: "extrait_cours", label: "Extrait de cours" },
-  { value: "resume_notebooklm", label: "Résumé NotebookLM" },
-  { value: "exercice", label: "Exercice" },
+  { value: "extrait_cours", labelKey: "resource_type_excerpt" },
+  { value: "resume_notebooklm", labelKey: "resource_type_summary" },
+  { value: "exercice", labelKey: "resource_type_exercise" },
 ];
 
 export function ResourcesManager() {
+  const t = useTranslations("resources");
   const [problemIdFilter, setProblemIdFilter] = useState<string>("");
   const [title, setTitle] = useState("");
   const [problemId, setProblemId] = useState("");
@@ -42,7 +44,7 @@ export function ResourcesManager() {
       const list = await listResources(problemIdFilter || undefined);
       setResources(list);
     } catch (err: any) {
-      setError(err?.message || "Erreur lors du chargement des ressources.");
+      setError(err?.message || t("error_loading"));
     } finally {
       setLoading(false);
     }
@@ -64,13 +66,13 @@ export function ResourcesManager() {
         content_or_url: content,
         resource_type: type,
       });
-      setSuccess(res.message || "Ressource créée.");
+      setSuccess(res.message || t("created_success"));
       setTitle("");
       setProblemId("");
       setContent("");
       fetchResources();
     } catch (err: any) {
-      setError(err?.message || "Erreur lors de la création.");
+      setError(err?.message || t("error_create"));
     }
   }
 
@@ -78,10 +80,10 @@ export function ResourcesManager() {
     setError(null);
     try {
       await validateResource(id);
-      setSuccess("Ressource validée et indexée.");
+      setSuccess(t("validation_success"));
       fetchResources();
     } catch (err: any) {
-      setError(err?.message || "Erreur lors de la validation.");
+      setError(err?.message || t("error_validate"));
     }
   }
 
@@ -89,21 +91,18 @@ export function ResourcesManager() {
     setError(null);
     try {
       await deleteResource(id);
-      setSuccess("Ressource supprimée.");
+      setSuccess(t("delete_success"));
       fetchResources();
     } catch (err: any) {
-      setError(err?.message || "Erreur lors de la suppression.");
+      setError(err?.message || t("error_delete"));
     }
   }
 
   return (
     <div className="space-y-6">
       <Card padding="lg">
-        <h2 className="text-lg font-semibold">Déposer une ressource pédagogique</h2>
-        <p className="text-sm text-slate-600 mt-1">
-          Les ressources déposées ne seront visibles par les étudiants qu'après
-          validation.
-        </p>
+        <h2 className="text-lg font-semibold">{t("deposit_title")}</h2>
+        <p className="text-sm text-slate-600 mt-1">{t("deposit_sub")}</p>
 
         {error && <Alert variant="error">{error}</Alert>}
         {success && <Alert variant="success">{success}</Alert>}
@@ -111,53 +110,53 @@ export function ResourcesManager() {
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           <div className="grid grid-cols-3 gap-3">
             <Input
-              placeholder="Problem ID (optionnel)"
+              placeholder={t("problem_id_placeholder")}
               value={problemId}
               onChange={(e) => setProblemId(e.target.value)}
             />
             <Input
-              placeholder="Titre"
+              placeholder={t("title_placeholder")}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
             <Select
               value={type}
               onChange={(e) => setType(e.target.value)}
-              options={RESOURCE_TYPES}
+              options={RESOURCE_TYPES.map((rt) => ({ value: rt.value, label: t(rt.labelKey) }))}
             />
           </div>
           <Textarea
-            placeholder="Contenu ou URL de la ressource"
+            placeholder={t("content_placeholder")}
             value={content}
             onChange={(e) => setContent(e.target.value)}
             rows={6}
           />
           <div className="flex gap-3">
-            <Button type="submit">Déposer</Button>
-            <Button variant="secondary" onClick={() => { setTitle(""); setProblemId(""); setContent(""); }}>Réinitialiser</Button>
+            <Button type="submit">{t("submit")}</Button>
+            <Button variant="secondary" onClick={() => { setTitle(""); setProblemId(""); setContent(""); }}>{t("reset")}</Button>
           </div>
         </form>
       </Card>
 
       <Card padding="lg">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Ressources existantes</h2>
+          <h2 className="text-lg font-semibold">{t("existing_title")}</h2>
           <div className="flex items-center gap-2">
             <Input
-              placeholder="Filtrer par problem_id"
+              placeholder={t("filter_placeholder")}
               value={problemIdFilter}
               onChange={(e) => setProblemIdFilter(e.target.value)}
             />
-            <Button onClick={fetchResources}>Filtrer</Button>
+            <Button onClick={fetchResources}>{t("filter")}</Button>
           </div>
         </div>
 
         {loading ? (
           <div className="py-6 text-center">
-            <Spinner label="Chargement..." />
+            <Spinner label={t("loading")} />
           </div>
         ) : resources.length === 0 ? (
-          <p className="mt-4 text-slate-600">Aucune ressource trouvée.</p>
+          <p className="mt-4 text-slate-600">{t("no_found")}</p>
         ) : (
           <div className="mt-4 space-y-3">
             {resources.map((r) => (
@@ -168,7 +167,7 @@ export function ResourcesManager() {
                     <p className="text-sm text-slate-600 mt-1">{r.content_preview}</p>
                     <div className="mt-2 flex items-center gap-2">
                       <Badge variant={r.validated ? "success" : "default"}>
-                        {r.validated ? "Validée" : "En attente"}
+                        {r.validated ? t("validated") : t("pending")}
                       </Badge>
                       <span className="text-xs text-slate-500">{r.resource_type}</span>
                       {r.problem_id && <span className="text-xs text-slate-500">• {r.problem_id}</span>}
@@ -176,9 +175,9 @@ export function ResourcesManager() {
                   </div>
                   <div className="flex flex-col items-end gap-2">
                     {!r.validated && (
-                      <Button onClick={() => handleValidate(r.id)}>Valider</Button>
+                      <Button onClick={() => handleValidate(r.id)}>{t("validate")}</Button>
                     )}
-                    <Button variant="danger" onClick={() => handleDelete(r.id)}>Supprimer</Button>
+                    <Button variant="danger" onClick={() => handleDelete(r.id)}>{t("delete")}</Button>
                   </div>
                 </div>
               </Card>

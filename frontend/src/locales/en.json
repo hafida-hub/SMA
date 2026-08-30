@@ -1,0 +1,185 @@
+{
+  "app": {
+    "title": "SMA Tutor — Multi-agent tutoring system",
+    "description": "Socratic tutoring platform and AI-assisted correction",
+    "nav": {
+      "management_professor": "Professor",
+      "management_student": "Student",
+      "logout": "Log out"
+    }
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "resources": "Resources",
+    "analytics": "Analytics",
+    "logout": "Log out",
+    "management_professor": "Professor",
+    "management_student": "Student",
+    "role_professor": "Professor",
+    "role_student": "Student"
+  },
+  "professor": {
+    "new_correction": "New correction",
+    "no_pending": "No pending copies.",
+    "no_validated": "No validated history.",
+    "no_corrections": "No corrections yet. Click \"New correction\" to start.",
+    "pending_title": "Pending copies",
+    "validated_title": "Validated history",
+    "attention_required": "Attention required",
+    "format_c2pct": "C2PCT",
+    "format_exercice_classique": "Classical exercise",
+    "format_unknown": "Undetermined",
+    "resume_correct": "Resume / Correct",
+    "description": "Manage copies to correct and view history.",
+    "loading": "Loading corrections...",
+    "copy": "Copy",
+    "format": "Format",
+    "date": "Date",
+    "action": "Action"
+  }
+  ,
+  "auth": {
+    "login_title": "Login",
+    "login_subtitle": "Access the tutoring platform",
+    "email_label": "Email",
+    "password_label": "Password",
+    "login_button": "Sign in",
+    "no_account": "No account yet?",
+    "register_link": "Register",
+    "login_error": "Unable to sign in.",
+    "checking_session": "Checking session..."
+  }
+  ,
+  "register": {
+    "title": "Create an account",
+    "subtitle": "Access the platform features",
+    "full_name": "Full name",
+    "email": "Email",
+    "password": "Password",
+    "role": "Role",
+    "role_student": "Student",
+    "role_professor": "Professor",
+    "create_account": "Create my account",
+    "already_account": "Already have an account?",
+    "login": "Sign in"
+  },
+  "chat": {
+    "tutor_label": "Tutor",
+    "suggested_resources": "Suggested resources —"
+  }
+  ,
+  "student": {
+    "page_title": "My problems",
+    "page_subtitle": "Select an exercise to start a session with the Socratic tutor.",
+    "chat_title": "Tutor session",
+    "chat_back": "← Back to problems",
+    "chat_loading": "Loading chat...",
+    "initial_statement": "Educational problem — enter the statement to start.",
+    "header_title": "Socratic tutor session",
+    "problem_label": "Problem:",
+    "resolved_badge": "Resolved",
+    "session_ended_title": "Session ended",
+    "session_ended_message": "Congratulations! You have solved this problem with the tutor's help.",
+    "first_placeholder": "Describe your first thoughts or ask a question...",
+    "reply_placeholder": "Your reply to the tutor...",
+    "socratic_description": "The tutor uses a Socratic approach: it will guide you with questions without giving the answer directly. You can attach a diagram or an image to your message.",
+    "start_conversation_prompt": "Start the conversation with the Socratic tutor.",
+    "thinking": "The tutor is thinking...",
+    "problems_list_title": "Available problems",
+    "start_button": "Start",
+    "custom_problem_title": "Custom problem",
+    "custom_id_label": "Problem identifier",
+    "custom_id_placeholder": "e.g. ml-custom-1",
+    "custom_statement_label": "Statement",
+    "custom_statement_placeholder": "Enter the problem statement...",
+    "start_with_statement": "Start with this statement",
+    "input_placeholder": "Your reply...",
+    "attach_image_aria": "Attach an image",
+    "image_preview_alt": "Preview",
+    "remove_button": "Remove",
+    "send_button": "Send",
+    "vision": {
+      "title": "Diagram confirmation",
+      "confirm_prompt": "Here's what I understood from your diagram. Is it correct?",
+      "correct_button": "It's correct",
+      "edit_button": "Edit",
+      "send_correction": "Send correction",
+      "cancel": "Cancel",
+      "corrected_description_label": "Corrected description"
+    }
+  }
+  ,
+  "layout": {
+    "language_label": "Lang:",
+    "language_fr": "Français",
+    "language_en": "English",
+    "language_es": "Español",
+    "language_aria": "Language selector"
+  },
+  "analytics": {
+    "loading": "Loading analytics...",
+    "no_copies_title": "No copies analyzed",
+    "no_copies_sub": "No corrected copies for this exercise yet.",
+    "summary_title": "General summary",
+    "copies_analyzed": "Copies analyzed: {nb}",
+    "attention_points": "Points of attention",
+    "average_by_phase": "Average by phase"
+    ,"error_fetch": "Error while fetching analytics.",
+    "avg_label": "Average",
+    "fail_label": "Failure"
+  },
+  "correction": {
+    "copy_id_label": "Copy identifier",
+    "copy_id_placeholder": "e.g. copy-2024-004",
+    "problem_statement_label": "Problem statement",
+    "problem_statement_placeholder": "Statement used to search for reference correction (RAG)...",
+    "reference_label": "Reference correction (optional)",
+    "reference_placeholder": "If provided, replaces automatic RAG search...",
+    "source_label": "Copy source",
+    "image_option": "Scanned image",
+    "text_option": "Extracted text",
+    "select_image": "Select an image",
+    "scanned_copy_alt": "Scanned copy",
+    "ocr_label": "OCR text / student answers",
+    "ocr_placeholder": "Paste the extracted text from the copy here...",
+    "launch_button": "Start correction",
+    "remove_button": "Remove"
+  }
+  ,
+  "phase": {
+    "score_0": "0 — Not acquired",
+    "score_1": "1 — In progress",
+    "score_2": "2 — Acquired",
+    "score_3": "3 — Expert",
+    "modified": "Modified",
+    "no_justification": "No justification available."
+  },
+  "resources": {
+    "deposit_title": "Upload a pedagogical resource",
+    "deposit_sub": "Uploaded resources will be visible to students after validation.",
+    "problem_id_placeholder": "Problem ID (optional)",
+    "title_placeholder": "Title",
+    "content_placeholder": "Content or resource URL",
+    "submit": "Submit",
+    "reset": "Reset",
+    "existing_title": "Existing resources",
+    "filter_placeholder": "Filter by problem_id",
+    "filter": "Filter",
+    "loading": "Loading...",
+    "no_found": "No resources found.",
+    "validated": "Validated",
+    "pending": "Pending",
+    "validate": "Validate",
+    "delete": "Delete",
+    "resource_type_excerpt": "Course excerpt",
+    "resource_type_summary": "NotebookLM summary",
+    "resource_type_exercise": "Exercise",
+    "error_loading": "Error loading resources.",
+    "created_success": "Resource created.",
+    "error_create": "Error during creation.",
+    "validation_success": "Resource validated and indexed.",
+    "error_validate": "Error during validation.",
+    "delete_success": "Resource deleted.",
+    "error_delete": "Error during deletion."
+  }
+}

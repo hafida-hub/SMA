@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import type { VisionConfirmationInterrupt } from "@/types/tutor";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -17,6 +18,7 @@ export function VisionConfirmationPanel({
   onConfirm,
   disabled = false,
 }: VisionConfirmationPanelProps) {
+  const t = useTranslations("student");
   const [isEditing, setIsEditing] = useState(false);
   const [correctedText, setCorrectedText] = useState(
     interrupt.description_draft,
@@ -29,16 +31,14 @@ export function VisionConfirmationPanel({
           <EyeIcon />
         </span>
         <div>
-          <p className="text-sm font-semibold text-indigo-900">
-            Confirmation du schéma
-          </p>
+          <p className="text-sm font-semibold text-indigo-900">{t("vision.title")}</p>
           <p className="text-xs text-indigo-700">{interrupt.message}</p>
         </div>
       </div>
 
       {isEditing ? (
         <Textarea
-          label="Description corrigée"
+          label={t("vision.corrected_description_label")}
           value={correctedText}
           onChange={(e) => setCorrectedText(e.target.value)}
           rows={4}
@@ -53,18 +53,15 @@ export function VisionConfirmationPanel({
       <div className="mt-4 flex flex-wrap gap-2">
         {!isEditing ? (
           <>
-            <Button
-              onClick={() => onConfirm(true)}
-              disabled={disabled}
-            >
-              C&apos;est correct
+            <Button onClick={() => onConfirm(true)} disabled={disabled}>
+              {t("vision.correct_button")}
             </Button>
             <Button
               variant="secondary"
               onClick={() => setIsEditing(true)}
               disabled={disabled}
             >
-              Corriger
+              {t("vision.edit_button")}
             </Button>
           </>
         ) : (
@@ -76,7 +73,7 @@ export function VisionConfirmationPanel({
               }}
               disabled={disabled || !correctedText.trim()}
             >
-              Envoyer la correction
+              {t("vision.send_correction")}
             </Button>
             <Button
               variant="ghost"
@@ -86,7 +83,7 @@ export function VisionConfirmationPanel({
               }}
               disabled={disabled}
             >
-              Annuler
+              {t("vision.cancel")}
             </Button>
           </>
         )}

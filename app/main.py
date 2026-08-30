@@ -2,7 +2,7 @@ import os
 import uuid
 from pathlib import Path
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, UploadFile, File, HTTPException, Query
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, UploadFile, File, HTTPException, Query, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from langgraph.types import Command
 from langgraph.checkpoint.postgres import PostgresSaver
@@ -16,6 +16,12 @@ from app.auth.routes import router as auth_router
 from app.auth.dependencies import verify_ws_token, require_role
 from app.agents_prof.conseiller_pedagogique import agent_conseiller_pedagogique
 from app.agents_prof.resources_routes import router as resources_router
+from datetime import datetime, timezone
+from app.db.models import User, SpacedRepetitionItem
+from app.config import INTERNAL_API_KEY
+from app.db.database import get_db
+from app import i18n as i18n_module
+from fastapi import Request
 
 app_graph = None
 app_graph_prof = None
@@ -37,6 +43,28 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="SMA Tuteur API", lifespan=lifespan)
+
+
+@app.middleware("http")
+async def locale_middleware(request: Request, call_next):
+    # Determine locale from cookie NEXT_LOCALE, query param, or Accept-Language header
+    locale = None
+    if "NEXT_LOCALE" in request.cookies:
+        locale = request.cookies.get("NEXT_LOCALE")
+    elif "locale" in request.query_params:
+        locale = request.query_params.get("locale")
+    else:
+        al = request.headers.get("accept-language")
+        if al:
+            locale = al.split(",")[0].split("-")[0]
+    if not locale:
+        locale = "fr"
+    try:
+        i18n_module.i18n.set('locale', locale)
+    except Exception:
+        i18n_module.i18n.set('locale', 'fr')
+    response = await call_next(request)
+    return response
 
 app.add_middleware(
     CORSMiddleware,
@@ -61,7 +89,7 @@ MAX_FILE_SIZE_MB = 10
 
 @app.get("/health")
 def health_check():
-    return {"status": "ok", "message": "API SMA Tuteur opérationnelle"}
+    return {"status": "ok", "message": i18n_module.t("app.health_message")}
 
 
 @app.post("/upload")
@@ -71,7 +99,7 @@ async def upload_image(file: UploadFile = File(...)):
     if extension not in ALLOWED_EXTENSIONS:
         raise HTTPException(
             status_code=400,
-            detail=f"Format non autorisé. Formats acceptés : {', '.join(ALLOWED_EXTENSIONS)}"
+            detail=i18n_module.t("errors.upload_format")
         )
 
     content = await file.read()
@@ -80,7 +108,7 @@ async def upload_image(file: UploadFile = File(...)):
     if size_mb > MAX_FILE_SIZE_MB:
         raise HTTPException(
             status_code=400,
-            detail=f"Fichier trop volumineux ({size_mb:.1f} Mo). Maximum autorisé : {MAX_FILE_SIZE_MB} Mo"
+            detail=i18n_module.t("errors.file_too_large", max_mb=MAX_FILE_SIZE_MB)
         )
 
     unique_filename = f"{uuid.uuid4()}{extension}"
@@ -364,3 +392,36 @@ def list_corrections(token: str = Query(...), problem_id: str | None = Query(Non
         return result
     finally:
         db.close()
+        # ============================================================
+# RÉVISION ESPACÉE — endpoint interne pour n8n
+# ============================================================
+
+@app.get("/spaced-repetition/due")
+def get_due_reviews(internal_key: str = Query(...), db: Session = Depends(get_db)):
+    """
+    Expose les révisions dues aujourd'hui (ou en retard), pour que n8n
+    puisse envoyer les rappels par email. Protégé par une clé interne,
+    pas par un token utilisateur (ce n'est pas un utilisateur qui appelle).
+    """
+    if internal_key != INTERNAL_API_KEY:
+        raise HTTPException(status_code=403, detail="Clé invalide.")
+
+    now = datetime.now(timezone.utc)
+    items = db.query(SpacedRepetitionItem).filter(
+        SpacedRepetitionItem.next_review_date <= now
+    ).all()
+
+    results = []
+    for item in items:
+        user = db.query(User).filter(User.id == item.user_id).first()
+        if not user:
+            continue
+        results.append({
+            "user_email": user.email,
+            "user_name": user.full_name or "Étudiant",
+            "problem_id": item.problem_id,
+            "step_description": item.step_description,
+            "next_review_date": item.next_review_date.isoformat(),
+        })
+
+    return results

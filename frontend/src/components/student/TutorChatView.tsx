@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useTutorSocket } from "@/hooks/useTutorSocket";
 import { ChatHistory } from "./ChatHistory";
@@ -15,10 +16,11 @@ interface TutorChatViewProps {
 }
 
 export function TutorChatView({ problemId }: TutorChatViewProps) {
+  const t = useTranslations("student");
   const searchParams = useSearchParams();
   const initialStatement =
     searchParams.get("statement") ??
-    "Problème pédagogique — saisissez l'énoncé pour démarrer.";
+    t("initial_statement");
 
   const [problemStatement, setProblemStatement] = useState(initialStatement);
   const [sessionStarted, setSessionStarted] = useState(false);
@@ -62,12 +64,10 @@ export function TutorChatView({ problemId }: TutorChatViewProps) {
     <div className="flex h-[calc(100vh-12rem)] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
         <div>
-          <p className="text-sm font-medium text-slate-900">
-            Session tuteur socratique
-          </p>
-          <p className="text-xs text-slate-500">Problème : {problemId}</p>
+          <p className="text-sm font-medium text-slate-900">{t("header_title")}</p>
+          <p className="text-xs text-slate-500">{t("problem_label")} {problemId}</p>
         </div>
-        {isResolved && <Badge variant="success">Résolu</Badge>}
+        {isResolved && <Badge variant="success">{t("resolved_badge")}</Badge>}
       </div>
 
       {error && (
@@ -78,9 +78,8 @@ export function TutorChatView({ problemId }: TutorChatViewProps) {
 
       {isResolved && (
         <div className="px-4 pt-4">
-          <Alert variant="success" title="Session terminée">
-            Félicitations ! Vous avez résolu ce problème avec l&apos;aide du
-            tuteur.
+          <Alert variant="success" title={t("session_ended_title")}>
+            {t("session_ended_message")}
           </Alert>
         </div>
       )}
@@ -102,23 +101,19 @@ export function TutorChatView({ problemId }: TutorChatViewProps) {
           showInitialFields
           problemStatement={problemStatement}
           onProblemStatementChange={setProblemStatement}
-          placeholder="Décrivez votre première réflexion ou posez une question..."
+          placeholder={t("first_placeholder")}
         />
       ) : (
         <ChatInput
           onSend={(msg) => handleReply(msg)}
           disabled={inputDisabled || isResolved}
-          placeholder="Votre réponse au tuteur..."
+          placeholder={t("reply_placeholder")}
         />
       )}
 
       {status === "idle" && !sessionStarted && (
         <Card padding="sm" className="mx-4 mb-4 border-dashed">
-          <p className="text-xs text-slate-500">
-            Le tuteur utilise une approche socratique : il vous guidera par
-            questions sans donner la réponse directement. Vous pouvez joindre un
-            schéma ou une image à votre message.
-          </p>
+          <p className="text-xs text-slate-500">{t("socratic_description")}</p>
         </Card>
       )}
     </div>

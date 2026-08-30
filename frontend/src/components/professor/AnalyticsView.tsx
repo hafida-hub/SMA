@@ -5,12 +5,14 @@ import { getClassAnalytics } from "@/lib/api";
 import { Card } from "@/components/ui/Card";
 import { Spinner } from "@/components/ui/Spinner";
 import { Alert } from "@/components/ui/Alert";
+import { useTranslations } from "next-intl";
 
 interface AnalyticsViewProps {
   problemId: string;
 }
 
 export default function AnalyticsView({ problemId }: AnalyticsViewProps) {
+  const t = useTranslations("analytics");
   const [data, setData] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -23,7 +25,7 @@ export default function AnalyticsView({ problemId }: AnalyticsViewProps) {
         const resp = await getClassAnalytics(problemId);
         setData(resp);
       } catch (err: any) {
-        setError(err?.message || "Erreur lors de la récupération des analytics.");
+        setError(err?.message || t("error_fetch"));
       } finally {
         setLoading(false);
       }
@@ -32,7 +34,7 @@ export default function AnalyticsView({ problemId }: AnalyticsViewProps) {
     if (problemId) fetchData();
   }, [problemId]);
 
-  if (loading) return <Spinner label="Chargement des analytics..." />;
+  if (loading) return <Spinner label={t("loading")} />;
   if (error) return <Alert variant="error">{error}</Alert>;
   if (!data) return null;
 
@@ -41,8 +43,8 @@ export default function AnalyticsView({ problemId }: AnalyticsViewProps) {
   if (nb_copies_analysees === 0) {
     return (
       <Card padding="lg">
-        <h2 className="text-lg font-medium">Aucune copie analysée</h2>
-        <p className="text-sm text-slate-600 mt-2">Aucune copie corrigée pour cet exercice pour le moment.</p>
+        <h2 className="text-lg font-medium">{t("no_copies_title")}</h2>
+        <p className="text-sm text-slate-600 mt-2">{t("no_copies_sub")}</p>
       </Card>
     );
   }
@@ -58,14 +60,14 @@ export default function AnalyticsView({ problemId }: AnalyticsViewProps) {
   return (
     <div className="space-y-6">
       <Card padding="lg">
-        <h2 className="text-xl font-semibold">Synthèse générale</h2>
+        <h2 className="text-xl font-semibold">{t("summary_title")}</h2>
         <p className="mt-2 text-slate-700">{synthese_generale}</p>
-        <p className="mt-3 text-sm text-slate-500">Copies analysées : {nb_copies_analysees}</p>
+        <p className="mt-3 text-sm text-slate-500">{t("copies_analyzed", { nb: nb_copies_analysees })}</p>
       </Card>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <Card padding="lg">
-          <h3 className="text-lg font-medium">Points d'attention</h3>
+          <h3 className="text-lg font-medium">{t("attention_points")}</h3>
           <div className="mt-4 space-y-3">
             {phases_problematiques.map((p: any) => (
               <div key={p.phase} className="border rounded-md p-3">
@@ -80,7 +82,7 @@ export default function AnalyticsView({ problemId }: AnalyticsViewProps) {
         </Card>
 
         <Card padding="lg">
-          <h3 className="text-lg font-medium">Moyenne par phase</h3>
+          <h3 className="text-lg font-medium">{t("average_by_phase")}</h3>
           <div className="mt-4">
             <svg width="100%" height={Math.max(40 * statsArray.length, 120)} viewBox={`0 0 600 ${Math.max(40 * statsArray.length, 120)}`}>
               {statsArray.map((s, i) => {

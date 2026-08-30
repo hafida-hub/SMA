@@ -8,8 +8,10 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
 import { Alert } from "@/components/ui/Alert";
+import { useTranslations } from "next-intl";
 
 export function LoginForm() {
+  const t = useTranslations("auth");
   const { login } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -48,8 +50,8 @@ export function LoginForm() {
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-700">
           <span className="text-xl">📘</span>
         </div>
-        <h2 className="text-2xl font-semibold text-slate-900">Connexion</h2>
-        <p className="mt-1 text-sm text-slate-600">Accédez à la plateforme pédagogique</p>
+        <h2 className="text-2xl font-semibold text-slate-900">{t("login_title")}</h2>
+        <p className="mt-1 text-sm text-slate-600">{t("login_subtitle")}</p>
       </div>
 
       {error && (
@@ -60,7 +62,7 @@ export function LoginForm() {
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
-          label="Email"
+          label={t("email_label")}
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -69,7 +71,7 @@ export function LoginForm() {
           error={emailError ?? undefined}
         />
         <Input
-          label="Mot de passe"
+          label={t("password_label")}
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -78,14 +80,14 @@ export function LoginForm() {
           error={passwordError ?? undefined}
         />
         <Button type="submit" className="w-full" isLoading={isLoading}>
-          Se connecter
+          {t("login_button")}
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        Pas encore de compte ? {" "}
+        {t("no_account")} {" "}
         <Link href="/register" className="font-medium text-indigo-700 hover:underline">
-          S'inscrire
+          {t("register_link")}
         </Link>
       </p>
     </Card>

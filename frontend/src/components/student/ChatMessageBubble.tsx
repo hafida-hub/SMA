@@ -1,4 +1,7 @@
+"use client";
+
 import type { ChatMessage } from "@/types/tutor";
+import { useTranslations, useLocale } from "next-intl";
 
 interface ChatMessageBubbleProps {
   message: ChatMessage;
@@ -26,6 +29,8 @@ function ResourceCard({ title, type, excerpt }: SuggestedResource) {
 }
 
 export function ChatMessageBubble({ message }: ChatMessageBubbleProps) {
+  const t = useTranslations("chat");
+  const locale = useLocale();
   const isUser = message.role === "user";
   const isSystem = message.role === "system";
 
@@ -53,7 +58,7 @@ export function ChatMessageBubble({ message }: ChatMessageBubbleProps) {
         }`}
       >
         {!isUser && (
-          <p className="mb-1 text-xs font-medium text-indigo-600">Tuteur</p>
+          <p className="mb-1 text-xs font-medium text-indigo-600">{t("tutor_label")}</p>
         )}
         <p className="whitespace-pre-wrap">{message.content}</p>
 
@@ -62,7 +67,7 @@ export function ChatMessageBubble({ message }: ChatMessageBubbleProps) {
             {Object.entries(suggestedResources).map(([step, resources]) => (
               <div key={step} className="mt-2">
                 <p className="text-xs text-slate-500">
-                  Ressources suggérées — {step}
+                  {t("suggested_resources")} {step}
                 </p>
                 <div className="mt-2 space-y-2">
                   {resources.map((r) => (
@@ -82,7 +87,7 @@ export function ChatMessageBubble({ message }: ChatMessageBubbleProps) {
         <p
           className={`mt-1 text-[10px] ${isUser ? "text-indigo-200" : "text-slate-400"}`}
         >
-          {message.timestamp.toLocaleTimeString("fr-FR", {
+          {message.timestamp.toLocaleTimeString(locale ?? "fr-FR", {
             hour: "2-digit",
             minute: "2-digit",
           })}

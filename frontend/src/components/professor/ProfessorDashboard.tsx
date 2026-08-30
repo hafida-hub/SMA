@@ -8,8 +8,10 @@ import { Badge } from "@/components/ui/Badge";
 import { Spinner } from "@/components/ui/Spinner";
 import { Alert } from "@/components/ui/Alert";
 import { getCorrections, CorrectionSummary } from "@/lib/api";
+import { useTranslations } from "next-intl";
 
 export function ProfessorDashboard() {
+  const t = useTranslations("professor");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [corrections, setCorrections] = useState<CorrectionSummary[]>([]);
@@ -37,17 +39,17 @@ export function ProfessorDashboard() {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="text-sm text-slate-600">Gérez les copies à corriger et consultez l'historique.</p>
+        <p className="text-sm text-slate-600">{t("description")}</p>
         <div className="flex items-center gap-3">
           <Link href="/professor/correction/new">
-            <Button>Nouvelle correction</Button>
+            <Button>{t("new_correction")}</Button>
           </Link>
         </div>
       </div>
 
       {loading && (
         <div className="py-6">
-          <Spinner label="Chargement des corrections..." />
+          <Spinner label={t("loading") ?? "Chargement des corrections..."} />
         </div>
       )}
 
@@ -58,7 +60,7 @@ export function ProfessorDashboard() {
       {!loading && !error && (
         <>
           <section>
-            <h2 className="mb-4 text-lg font-medium text-slate-800">Copies en attente ({pending.length})</h2>
+            <h2 className="mb-4 text-lg font-medium text-slate-800">{t("pending_title")} ({pending.length})</h2>
             {pending.length === 0 ? (
               <div className="rounded-xl border border-slate-200 bg-white p-6">
                 <p className="text-sm text-slate-600">Aucune copie en attente.</p>
@@ -68,10 +70,10 @@ export function ProfessorDashboard() {
                 <table className="w-full text-left text-sm">
                   <thead className="border-b border-slate-200 bg-slate-50">
                     <tr>
-                      <th className="px-4 py-3 font-medium text-slate-700">Copie</th>
-                      <th className="px-4 py-3 font-medium text-slate-700">Format</th>
-                      <th className="px-4 py-3 font-medium text-slate-700">Date</th>
-                      <th className="px-4 py-3 font-medium text-slate-700">Action</th>
+                      <th className="px-4 py-3 font-medium text-slate-700">{t("copy") ?? "Copie"}</th>
+                      <th className="px-4 py-3 font-medium text-slate-700">{t("format") ?? "Format"}</th>
+                      <th className="px-4 py-3 font-medium text-slate-700">{t("date") ?? "Date"}</th>
+                      <th className="px-4 py-3 font-medium text-slate-700">{t("action") ?? "Action"}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -81,15 +83,15 @@ export function ProfessorDashboard() {
                         <td className="px-4 py-3">
                           <span className="inline-flex items-center gap-2">
                             <Badge variant="info">
-                              {copy.detected_format === "c2pct" ? "C2PCT" : copy.detected_format === "exercice_classique" ? "Exercice classique" : "Non déterminé"}
+                              {copy.detected_format === "c2pct" ? t("format_c2pct") : copy.detected_format === "exercice_classique" ? t("format_exercice_classique") : t("format_unknown")}
                             </Badge>
-                            {copy.needs_human_review && <Badge variant="warning">Attention requise</Badge>}
+                            {copy.needs_human_review && <Badge variant="warning">{t("attention_required")}</Badge>}
                           </span>
                         </td>
                         <td className="px-4 py-3 text-slate-500">{new Date(copy.created_at ?? "").toLocaleString()}</td>
                         <td className="px-4 py-3">
                           <Link href={`/professor/correction/${copy.copy_id}`}>
-                            <Button size="sm" variant="secondary">Reprendre / Corriger</Button>
+                            <Button size="sm" variant="secondary">{t("resume_correct")}</Button>
                           </Link>
                         </td>
                       </tr>
@@ -101,10 +103,10 @@ export function ProfessorDashboard() {
           </section>
 
           <section>
-            <h2 className="mb-4 text-lg font-medium text-slate-800">Historique validé</h2>
+            <h2 className="mb-4 text-lg font-medium text-slate-800">{t("validated_title")}</h2>
             {validated.length === 0 ? (
               <div className="rounded-xl border border-slate-200 bg-white p-6">
-                <p className="text-sm text-slate-600">Aucun historique validé.</p>
+                <p className="text-sm text-slate-600">{t("no_validated")}</p>
               </div>
             ) : (
               <div className="grid gap-4 sm:grid-cols-2">
@@ -117,7 +119,7 @@ export function ProfessorDashboard() {
                       </div>
                       <div className="text-right">
                         <Badge variant="info">
-                          {copy.detected_format === "c2pct" ? "C2PCT" : copy.detected_format === "exercice_classique" ? "Exercice classique" : "Non déterminé"}
+                          {copy.detected_format === "c2pct" ? t("format_c2pct") : copy.detected_format === "exercice_classique" ? t("format_exercice_classique") : t("format_unknown")}
                         </Badge>
                         <div className="mt-2">
                           <Badge variant="success">{copy.final_grade?.toFixed(1) ?? "-"} / 20</Badge>
@@ -132,7 +134,7 @@ export function ProfessorDashboard() {
 
           {pending.length === 0 && validated.length === 0 && (
             <div className="rounded-xl border border-slate-200 bg-white p-6">
-              <p className="text-sm text-slate-600">Aucune correction pour le moment. Cliquez sur &quot;Nouvelle correction&quot; pour commencer.</p>
+              <p className="text-sm text-slate-600">{t("no_corrections")}</p>
             </div>
           )}
         </>

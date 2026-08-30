@@ -6,11 +6,13 @@ import { useImageUpload } from "@/hooks/useImageUpload";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
+import { useTranslations } from "next-intl";
 import { Card } from "@/components/ui/Card";
 import { Alert } from "@/components/ui/Alert";
 
 export function CorrectionForm() {
   const router = useRouter();
+  const t = useTranslations("correction");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { image, isUploading, error: uploadError, selectFile, upload, clear } =
     useImageUpload();
@@ -48,50 +50,48 @@ export function CorrectionForm() {
     <Card className="max-w-2xl">
       <form onSubmit={handleSubmit} className="space-y-6">
         <Input
-          label="Identifiant de la copie"
-          placeholder="ex: copy-2024-004"
+          label={t("copy_id_label")}
+          placeholder={t("copy_id_placeholder")}
           value={copyId}
           onChange={(e) => setCopyId(e.target.value)}
           required
         />
 
         <Textarea
-          label="Énoncé du problème"
-          placeholder="Énoncé utilisé pour la recherche du corrigé de référence (RAG)..."
+          label={t("problem_statement_label")}
+          placeholder={t("problem_statement_placeholder")}
           value={problemStatement}
           onChange={(e) => setProblemStatement(e.target.value)}
           rows={3}
         />
 
         <Textarea
-          label="Corrigé de référence (optionnel)"
-          placeholder="Si renseigné, remplace la recherche RAG automatique..."
+          label={t("reference_label")}
+          placeholder={t("reference_placeholder")}
           value={referenceCorrection}
           onChange={(e) => setReferenceCorrection(e.target.value)}
           rows={3}
         />
 
         <div>
-          <p className="mb-3 text-sm font-medium text-slate-700">
-            Source de la copie
-          </p>
+          <p className="mb-3 text-sm font-medium text-slate-700">{t("source_label")}</p>
           <div className="mb-4 flex gap-2">
-            <Button
-              type="button"
-              variant={mode === "image" ? "primary" : "secondary"}
-              size="sm"
-              onClick={() => setMode("image")}
-            >
-              Image scannée
-            </Button>
-            <Button
-              type="button"
-              variant={mode === "text" ? "primary" : "secondary"}
-              size="sm"
-              onClick={() => setMode("text")}
-            >
-              Texte extrait
-            </Button>
+              <Button
+                type="button"
+                variant={mode === "image" ? "primary" : "secondary"}
+                size="sm"
+                onClick={() => setMode("image")}
+              >
+                {t("image_option")}
+              </Button>
+              <Button
+                type="button"
+                variant={mode === "text" ? "primary" : "secondary"}
+                size="sm"
+                onClick={() => setMode("text")}
+              >
+                {t("text_option")}
+              </Button>
           </div>
 
           {mode === "image" ? (
@@ -112,7 +112,7 @@ export function CorrectionForm() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={image.previewUrl}
-                    alt="Copie scannée"
+                    alt={t("scanned_copy_alt")}
                     className="h-32 rounded-md object-contain"
                   />
                   <div className="flex-1">
@@ -123,7 +123,7 @@ export function CorrectionForm() {
                       size="sm"
                       onClick={clear}
                     >
-                      Retirer
+                      {t("remove_button")}
                     </Button>
                   </div>
                 </div>
@@ -133,14 +133,14 @@ export function CorrectionForm() {
                   variant="secondary"
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  Sélectionner une image
+                  {t("select_image")}
                 </Button>
               )}
             </div>
           ) : (
             <Textarea
-              label="Texte OCR / réponses de l'étudiant"
-              placeholder="Collez ici le texte extrait de la copie..."
+              label={t("ocr_label")}
+              placeholder={t("ocr_placeholder")}
               value={rawOcrText}
               onChange={(e) => setRawOcrText(e.target.value)}
               rows={8}
@@ -158,7 +158,7 @@ export function CorrectionForm() {
           isLoading={isUploading}
           disabled={!copyId.trim() || (mode === "image" && !image) || (mode === "text" && !rawOcrText.trim())}
         >
-          Lancer la correction
+          {t("launch_button")}
         </Button>
       </form>
     </Card>

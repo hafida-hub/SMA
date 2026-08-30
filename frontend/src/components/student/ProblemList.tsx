@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { STATIC_PROBLEMS } from "@/lib/constants";
 import { Card } from "@/components/ui/Card";
@@ -10,15 +11,14 @@ import { Textarea } from "@/components/ui/Textarea";
 import { Badge } from "@/components/ui/Badge";
 
 export function ProblemList() {
+  const t = useTranslations("student");
   const [customId, setCustomId] = useState("");
   const [customStatement, setCustomStatement] = useState("");
 
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="mb-4 text-lg font-medium text-slate-800">
-          Problèmes disponibles
-        </h2>
+        <h2 className="mb-4 text-lg font-medium text-slate-800">{t("problems_list_title")}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {STATIC_PROBLEMS.map((problem) => (
             <Card key={problem.id} padding="md" className="flex flex-col">
@@ -30,9 +30,7 @@ export function ProblemList() {
                 {problem.statement}
               </p>
               <Link href={`/student/chat/${problem.id}?statement=${encodeURIComponent(problem.statement)}`}>
-                <Button className="w-full" size="sm">
-                  Commencer
-                </Button>
+                <Button className="w-full" size="sm">{t("start_button")}</Button>
               </Link>
             </Card>
           ))}
@@ -41,19 +39,17 @@ export function ProblemList() {
 
       <section>
         <Card>
-          <h2 className="mb-4 text-lg font-medium text-slate-800">
-            Problème personnalisé
-          </h2>
+          <h2 className="mb-4 text-lg font-medium text-slate-800">{t("custom_problem_title")}</h2>
           <div className="space-y-4">
             <Input
-              label="Identifiant du problème"
-              placeholder="ex: ml-custom-1"
+              label={t("custom_id_label")}
+              placeholder={t("custom_id_placeholder")}
               value={customId}
               onChange={(e) => setCustomId(e.target.value)}
             />
             <Textarea
-              label="Énoncé"
-              placeholder="Saisissez l'énoncé du problème..."
+              label={t("custom_statement_label")}
+              placeholder={t("custom_statement_placeholder")}
               value={customStatement}
               onChange={(e) => setCustomStatement(e.target.value)}
               rows={4}
@@ -62,7 +58,7 @@ export function ProblemList() {
               <Link
                 href={`/student/chat/${customId}?statement=${encodeURIComponent(customStatement)}`}
               >
-                <Button>Démarrer avec cet énoncé</Button>
+                <Button>{t("start_with_statement")}</Button>
               </Link>
             )}
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { Textarea } from "@/components/ui/Textarea";
 import { Alert } from "@/components/ui/Alert";
@@ -21,8 +22,9 @@ export function ChatInput({
   showInitialFields = false,
   problemStatement = "",
   onProblemStatementChange,
-  placeholder = "Votre réponse...",
+  placeholder,
 }: ChatInputProps) {
+  const t = useTranslations("student");
   const [message, setMessage] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { image, isUploading, error, selectFile, upload, clear } =
@@ -48,10 +50,10 @@ export function ChatInput({
       onSubmit={handleSubmit}
       className="border-t border-slate-200 bg-white p-4"
     >
-      {showInitialFields && onProblemStatementChange && (
+        {showInitialFields && onProblemStatementChange && (
         <div className="mb-4">
           <Textarea
-            label="Énoncé du problème"
+            label={t("custom_statement_label")}
             value={problemStatement}
             onChange={(e) => onProblemStatementChange(e.target.value)}
             rows={3}
@@ -72,7 +74,7 @@ export function ChatInput({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={image.previewUrl}
-            alt="Aperçu"
+            alt={t("image_preview_alt")}
             className="h-20 w-20 rounded-md object-cover"
           />
           <div className="flex-1">
@@ -84,7 +86,7 @@ export function ChatInput({
             </p>
           </div>
           <Button type="button" variant="ghost" size="sm" onClick={clear}>
-            Retirer
+            {t("remove_button")}
           </Button>
         </div>
       )}
@@ -107,14 +109,14 @@ export function ChatInput({
           size="sm"
           disabled={disabled || isUploading}
           onClick={() => fileInputRef.current?.click()}
-          aria-label="Joindre une image"
+          aria-label={t("attach_image_aria")}
         >
           <PaperclipIcon />
         </Button>
         <Textarea
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t("input_placeholder")}
           rows={2}
           disabled={disabled || isUploading}
           className="flex-1 resize-none"
@@ -124,7 +126,7 @@ export function ChatInput({
           disabled={disabled || isUploading || !message.trim()}
           isLoading={isUploading}
         >
-          Envoyer
+          {t("send_button")}
         </Button>
       </div>
     </form>

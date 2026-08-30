@@ -5,6 +5,7 @@ import type { AdjustedScores, PhaseKey } from "@/types/correction";
 import { Card } from "@/components/ui/Card";
 import { Select } from "@/components/ui/Select";
 import { Badge } from "@/components/ui/Badge";
+import { useTranslations } from "next-intl";
 
 interface PhaseScoreTableProps {
   feedback: PhaseFeedback[];
@@ -14,12 +15,7 @@ interface PhaseScoreTableProps {
   readOnly?: boolean;
 }
 
-const SCORE_OPTIONS = [
-  { value: "0", label: "0 — Non acquis" },
-  { value: "1", label: "1 — En cours" },
-  { value: "2", label: "2 — Acquis" },
-  { value: "3", label: "3 — Expert" },
-];
+// score labels are generated inside the component to allow translation hooks
 
 export function PhaseScoreTable({
   feedback,
@@ -28,6 +24,13 @@ export function PhaseScoreTable({
   onScoreChange,
   readOnly = false,
 }: PhaseScoreTableProps) {
+  const t = useTranslations("phase");
+  const SCORE_OPTIONS = [
+    { value: "0", label: t("score_0") },
+    { value: "1", label: t("score_1") },
+    { value: "2", label: t("score_2") },
+    { value: "3", label: t("score_3") },
+  ];
   return (
     <div className="space-y-4">
       {feedback.map((item, index) => {
@@ -44,7 +47,7 @@ export function PhaseScoreTable({
                 <h3 className="font-medium text-slate-900">{item.phase}</h3>
               </div>
               <div className="flex items-center gap-2">
-                {isModified && <Badge variant="warning">Modifié</Badge>}
+                {isModified && <Badge variant="warning">{t("modified")}</Badge>}
                 {readOnly ? (
                   <span className="text-lg font-semibold text-indigo-700">
                     {adjustedScores[key] ?? 0}/3
@@ -62,7 +65,7 @@ export function PhaseScoreTable({
               </div>
             </div>
             <p className="text-sm leading-relaxed text-slate-600">
-              {item.commentaire || "Aucune justification disponible."}
+              {item.commentaire || t("no_justification")}
             </p>
           </Card>
         );

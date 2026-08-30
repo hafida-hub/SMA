@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "forbidden_professor": "Access reserved to professors.",
+    "invalid_key": "Invalid key.",
+    "upload_format": "Unsupported format. Accepted: jpg, jpeg, png, webp",
+    "file_too_large": "File too large. Max size: {max_mb} MB",
+    "token_missing": "Missing token.",
+    "token_invalid": "Invalid token.",
+    "user_not_found": "User not found."
+  }
+  ,
+  "app": {
+    "health_message": "SMA Tutor API operational"
+  }
+}

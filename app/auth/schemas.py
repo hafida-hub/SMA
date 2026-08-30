@@ -6,6 +6,7 @@ class UserCreate(BaseModel):
     password: str
     full_name: str | None = None
     role: str = "etudiant"
+    preferred_locale: str | None = "fr"
 
 
 class UserLogin(BaseModel):

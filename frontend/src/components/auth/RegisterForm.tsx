@@ -10,8 +10,10 @@ import { Select } from "@/components/ui/Select";
 import { Card } from "@/components/ui/Card";
 import { Alert } from "@/components/ui/Alert";
 import type { UserRole } from "@/types/auth";
+import { useTranslations } from "next-intl";
 
 export function RegisterForm() {
+  const t = useTranslations("register");
   const { register } = useAuth();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -50,15 +52,15 @@ export function RegisterForm() {
         <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-indigo-50 text-indigo-700">
           <span className="text-xl">📘</span>
         </div>
-        <h2 className="text-2xl font-semibold text-slate-900">Créer un compte</h2>
-        <p className="mt-1 text-sm text-slate-600">Accédez aux fonctionnalités de la plateforme</p>
+        <h2 className="text-2xl font-semibold text-slate-900">{t("title")}</h2>
+        <p className="mt-1 text-sm text-slate-600">{t("subtitle")}</p>
       </div>
 
       {error && <Alert variant="error">{error}</Alert>}
 
       <form onSubmit={handleSubmit} className="mt-4 space-y-4">
         <Input
-          label="Nom complet"
+          label={t("full_name")}
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
           required
@@ -66,7 +68,7 @@ export function RegisterForm() {
           error={fullNameError ?? undefined}
         />
         <Input
-          label="Email"
+          label={t("email")}
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -75,7 +77,7 @@ export function RegisterForm() {
           error={emailError ?? undefined}
         />
         <Input
-          label="Mot de passe"
+          label={t("password")}
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -85,23 +87,23 @@ export function RegisterForm() {
           error={passwordError ?? undefined}
         />
         <Select
-          label="Rôle"
+          label={t("role")}
           value={role}
           onChange={(e) => setRole(e.target.value as UserRole)}
           options={[
-            { value: "etudiant", label: "Étudiant" },
-            { value: "professeur", label: "Professeur" },
+            { value: "etudiant", label: t("role_student") },
+            { value: "professeur", label: t("role_professor") },
           ]}
         />
         <Button type="submit" className="w-full" isLoading={isLoading}>
-          Créer mon compte
+          {t("create_account")}
         </Button>
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        Déjà un compte ? {" "}
+        {t("already_account")} {" "}
         <Link href="/login" className="font-medium text-indigo-700 hover:underline">
-          Se connecter
+          {t("login")}
         </Link>
       </p>
     </Card>

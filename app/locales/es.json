@@ -1,0 +1,15 @@
+{
+  "errors": {
+    "forbidden_professor": "Acceso reservado a profesores.",
+    "invalid_key": "Clave inválida.",
+    "upload_format": "Formato no permitido. Aceptados: jpg, jpeg, png, webp",
+    "file_too_large": "Archivo demasiado grande. Tamaño máximo: {max_mb} MB",
+    "token_missing": "Token ausente.",
+    "token_invalid": "Token inválido.",
+    "user_not_found": "Usuario no encontrado."
+  }
+  ,
+  "app": {
+    "health_message": "API SMA Tutor operativa"
+  }
+}

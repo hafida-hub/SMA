@@ -162,3 +162,15 @@ export async function getCorrections(problem_id?: string): Promise<CorrectionSum
     throw new ApiError(err.message || "Erreur réseau", 0);
   }
 }
+
+export function getProfile(): Promise<{ id: string; email: string; full_name?: string; role: string; preferred_locale?: string }> {
+  return apiFetch(`/auth/me`);
+}
+
+export function updateProfile(payload: { preferred_locale?: string }): Promise<any> {
+  return apiFetch(`/auth/me`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}

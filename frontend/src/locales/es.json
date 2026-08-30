@@ -1,0 +1,185 @@
+{
+  "app": {
+    "title": "SMA Tutor — Sistema de tutoría multiagente",
+    "description": "Plataforma de tutoría socrática y corrección asistida por IA",
+    "nav": {
+      "management_professor": "Profesor",
+      "management_student": "Estudiante",
+      "logout": "Cerrar sesión"
+    }
+  },
+  "nav": {
+    "dashboard": "Panel",
+    "resources": "Recursos",
+    "analytics": "Analíticas",
+    "logout": "Cerrar sesión",
+    "management_professor": "Profesor",
+    "management_student": "Estudiante",
+    "role_professor": "Profesor",
+    "role_student": "Estudiante"
+  },
+  "professor": {
+    "new_correction": "Nueva corrección",
+    "no_pending": "No hay copias pendientes.",
+    "no_validated": "No hay historial validado.",
+    "no_corrections": "No hay correcciones por el momento. Haz clic en \"Nueva corrección\" para empezar.",
+    "pending_title": "Copias pendientes",
+    "validated_title": "Historial validado",
+    "attention_required": "Atención requerida",
+    "format_c2pct": "C2PCT",
+    "format_exercice_classique": "Ejercicio clásico",
+    "format_unknown": "No determinado",
+    "resume_correct": "Reanudar / Corregir",
+    "description": "Gestiona las copias para corregir y consulta el historial.",
+    "loading": "Cargando correcciones...",
+    "copy": "Copia",
+    "format": "Formato",
+    "date": "Fecha",
+    "action": "Acción"
+  }
+  ,
+  "auth": {
+    "login_title": "Conexión",
+    "login_subtitle": "Accede a la plataforma de tutoría",
+    "email_label": "Correo electrónico",
+    "password_label": "Contraseña",
+    "login_button": "Iniciar sesión",
+    "no_account": "¿Aún no tienes cuenta?",
+    "register_link": "Registrarse",
+    "login_error": "No se pudo iniciar sesión.",
+    "checking_session": "Verificación de sesión..."
+  }
+  ,
+  "register": {
+    "title": "Crear una cuenta",
+    "subtitle": "Accede a las funciones de la plataforma",
+    "full_name": "Nombre completo",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "role": "Rol",
+    "role_student": "Estudiante",
+    "role_professor": "Profesor",
+    "create_account": "Crear mi cuenta",
+    "already_account": "¿Ya tienes cuenta?",
+    "login": "Iniciar sesión"
+  },
+  "chat": {
+    "tutor_label": "Tutor",
+    "suggested_resources": "Recursos sugeridos —"
+  }
+  ,
+  "student": {
+    "page_title": "Mis problemas",
+    "page_subtitle": "Seleccione un ejercicio para iniciar una sesión con el tutor socrático.",
+    "chat_title": "Sesión de tutor",
+    "chat_back": "← Volver a problemas",
+    "chat_loading": "Cargando chat...",
+    "initial_statement": "Problema pedagógico — ingrese el enunciado para comenzar.",
+    "header_title": "Sesión del tutor socrático",
+    "problem_label": "Problema:",
+    "resolved_badge": "Resuelto",
+    "session_ended_title": "Sesión finalizada",
+    "session_ended_message": "¡Felicidades! Has resuelto este problema con la ayuda del tutor.",
+    "first_placeholder": "Describe tu primera idea o haz una pregunta...",
+    "reply_placeholder": "Tu respuesta al tutor...",
+    "socratic_description": "El tutor usa un enfoque socrático: te guiará con preguntas sin dar la respuesta directamente. Puedes adjuntar un diagrama o una imagen a tu mensaje.",
+    "start_conversation_prompt": "Inicia la conversación con el tutor socrático.",
+    "thinking": "El tutor está pensando...",
+    "problems_list_title": "Problemas disponibles",
+    "start_button": "Comenzar",
+    "custom_problem_title": "Problema personalizado",
+    "custom_id_label": "Identificador del problema",
+    "custom_id_placeholder": "ej: ml-custom-1",
+    "custom_statement_label": "Enunciado",
+    "custom_statement_placeholder": "Introduce el enunciado del problema...",
+    "start_with_statement": "Comenzar con este enunciado",
+    "input_placeholder": "Tu respuesta...",
+    "attach_image_aria": "Adjuntar una imagen",
+    "image_preview_alt": "Previsualización",
+    "remove_button": "Quitar",
+    "send_button": "Enviar",
+    "vision": {
+      "title": "Confirmación del diagrama",
+      "confirm_prompt": "Esto es lo que entendí de tu diagrama. ¿Es correcto?",
+      "correct_button": "Es correcto",
+      "edit_button": "Corregir",
+      "send_correction": "Enviar corrección",
+      "cancel": "Cancelar",
+      "corrected_description_label": "Descripción corregida"
+    }
+  }
+  ,
+  "layout": {
+    "language_label": "Lang:",
+    "language_fr": "Français",
+    "language_en": "English",
+    "language_es": "Español",
+    "language_aria": "Selector de idioma"
+  },
+  "analytics": {
+    "loading": "Cargando analíticas...",
+    "no_copies_title": "No hay copias analizadas",
+    "no_copies_sub": "No hay copias corregidas para este ejercicio por el momento.",
+    "summary_title": "Síntesis general",
+    "copies_analyzed": "Copias analizadas: {nb}",
+    "attention_points": "Puntos de atención",
+    "average_by_phase": "Promedio por fase"
+    ,"error_fetch": "Error al recuperar las analíticas.",
+    "avg_label": "Promedio",
+    "fail_label": "Fallo"
+  },
+  "correction": {
+    "copy_id_label": "Identificador de la copia",
+    "copy_id_placeholder": "ej: copy-2024-004",
+    "problem_statement_label": "Enunciado del problema",
+    "problem_statement_placeholder": "Enunciado utilizado para buscar la corrección de referencia (RAG)...",
+    "reference_label": "Corrección de referencia (opcional)",
+    "reference_placeholder": "Si se proporciona, reemplaza la búsqueda RAG automática...",
+    "source_label": "Fuente de la copia",
+    "image_option": "Imagen escaneada",
+    "text_option": "Texto extraído",
+    "select_image": "Seleccionar una imagen",
+    "scanned_copy_alt": "Copia escaneada",
+    "ocr_label": "Texto OCR / respuestas del estudiante",
+    "ocr_placeholder": "Pegue aquí el texto extraído de la copia...",
+    "launch_button": "Iniciar corrección",
+    "remove_button": "Quitar"
+  }
+  ,
+  "phase": {
+    "score_0": "0 — No adquirido",
+    "score_1": "1 — En progreso",
+    "score_2": "2 — Adquirido",
+    "score_3": "3 — Experto",
+    "modified": "Modificado",
+    "no_justification": "No hay justificación disponible."
+  },
+  "resources": {
+    "deposit_title": "Subir un recurso pedagógico",
+    "deposit_sub": "Los recursos subidos serán visibles para los estudiantes tras la validación.",
+    "problem_id_placeholder": "Problem ID (opcional)",
+    "title_placeholder": "Título",
+    "content_placeholder": "Contenido o URL del recurso",
+    "submit": "Subir",
+    "reset": "Restablecer",
+    "existing_title": "Recursos existentes",
+    "filter_placeholder": "Filtrar por problem_id",
+    "filter": "Filtrar",
+    "loading": "Cargando...",
+    "no_found": "No se encontraron recursos.",
+    "validated": "Validado",
+    "pending": "Pendiente",
+    "validate": "Validar",
+    "delete": "Eliminar",
+    "resource_type_excerpt": "Extracto de curso",
+    "resource_type_summary": "Resumen NotebookLM",
+    "resource_type_exercise": "Ejercicio",
+    "error_loading": "Error al cargar los recursos.",
+    "created_success": "Recurso creado.",
+    "error_create": "Error durante la creación.",
+    "validation_success": "Recurso validado e indexado.",
+    "error_validate": "Error durante la validación.",
+    "delete_success": "Recurso eliminado.",
+    "error_delete": "Error durante la eliminación."
+  }
+}
